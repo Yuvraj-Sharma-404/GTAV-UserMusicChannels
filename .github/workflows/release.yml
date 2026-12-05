@@ -2,6 +2,8 @@ name: Build Release Package
 
 on:
   push:
+    branches:
+      - "main"
     tags:
       - "v*"
   workflow_dispatch:
@@ -12,10 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch ScriptHookVDotNet3.dll for compilation reference
+      - name: Fetch ScriptHookVDotNet3.dll (Nightly v3.7+) for compilation reference
         shell: pwsh
         run: |
-          $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/scripthookvdotnet/scripthookvdotnet/releases" -Headers @{ "User-Agent" = "GTAV-UserMusicChannels-CI" } | Select-Object -First 1
+          $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/scripthookvdotnet/scripthookvdotnet-nightly/releases?per_page=1" -Headers @{ "User-Agent" = "GTAV-UserMusicChannels-CI" } | Select-Object -First 1
           $asset = $rel.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
           Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "$env:RUNNER_TEMP\shvdn.zip"
           Expand-Archive -Path "$env:RUNNER_TEMP\shvdn.zip" -DestinationPath "$env:RUNNER_TEMP\shvdn" -Force

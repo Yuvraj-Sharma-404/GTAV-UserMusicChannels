@@ -215,11 +215,11 @@ if (-not $hasShvdn) {
             }
         }
     } else {
-        Write-Host "[MISSING] ScriptHookVDotNet v3.7.0+ not found in $gameDir." -ForegroundColor Yellow
-        if (Prompt-Choice "Auto-download latest ScriptHookVDotNet from GitHub Releases?" "Y") {
+        Write-Host "[MISSING] ScriptHookVDotNet Nightly v3.7.0+ not found in $gameDir." -ForegroundColor Yellow
+        if (Prompt-Choice "Auto-download latest ScriptHookVDotNet Nightly from GitHub Releases?" "Y") {
             try {
                 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-                $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/scripthookvdotnet/scripthookvdotnet/releases" -Headers @{ "User-Agent" = "GTAV-UserMusicChannels-Installer" } | Select-Object -First 1
+                $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/scripthookvdotnet/scripthookvdotnet-nightly/releases?per_page=1" -Headers @{ "User-Agent" = "GTAV-UserMusicChannels-Installer" } | Select-Object -First 1
                 $asset = $rel.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
                 if ($asset) {
                     $dlPath = Join-Path $env:TEMP $asset.name
@@ -230,7 +230,7 @@ if (-not $hasShvdn) {
                     Write-Host "  Installed ScriptHookVDotNet ($($rel.tag_name))." -ForegroundColor Green
                 }
             } catch {
-                Write-Host "  Auto-download failed ($($_.Exception.Message)). Download manually from github.com/scripthookvdotnet/scripthookvdotnet/releases." -ForegroundColor Yellow
+                Write-Host "  Auto-download failed ($($_.Exception.Message)). Download manually from github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases." -ForegroundColor Yellow
             }
         }
     }

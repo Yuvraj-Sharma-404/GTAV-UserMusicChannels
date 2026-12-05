@@ -56,7 +56,7 @@ flowchart LR
 
 | Edition | Support Status | Runtime Required |
 | :--- | :--- | :--- |
-| **GTA V Legacy (`GTA5.exe`)** | ✅ **Verified & Tested** | `ScriptHookV` + `ScriptHookVDotNet v3.7.0+` |
+| **GTA V Legacy (`GTA5.exe`)** | ✅ **Verified & Tested** | `ScriptHookV` + [ScriptHookVDotNet Nightly (`v3.7.0+`)](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases) |
 | **GTA V Enhanced (`GTA5_Enhanced.exe`)** | 🧪 **Experimental** | Updated `ScriptHookV` + [ScriptHookVDotNet Enhanced (SHVDNE)](https://github.com/Chiheb-Bacha/ScriptHookVDotNetEnhanced) |
 
 ---
@@ -68,7 +68,7 @@ flowchart LR
 2. *(Optional)* Download **[UserMusicPack.zip (Google Drive — 275 Tracks, 1.35 GB)](https://drive.google.com/file/d/15awgMRaBWsQBch0KkPl2f8DA4C52jf8O/view?usp=drivesdk)** (already trimmed, English-named, and loudness-normalized to `-6.00 LUFS`) and save it in the same folder or in `Downloads`.
 3. Close GTA V completely and double-click **`Install.bat`**.
    - Auto-detects `GTA5.exe` / `GTA5_Enhanced.exe` (or prompts with a Windows folder picker).
-   - Helps install `ScriptHookV.dll` + `dinput8.dll` and auto-fetches Legacy `ScriptHookVDotNet` from GitHub Releases if missing.
+   - Helps install `ScriptHookV.dll` + `dinput8.dll` and auto-fetches Legacy `ScriptHookVDotNet Nightly (v3.7.0+)` from GitHub Releases if missing.
    - Deploys [UserMusicEveryChannel.dll](mod/scripts/UserMusicEveryChannel.dll) + configs into `<GTA V>\scripts\`.
    - Extracts `UserMusicPack.zip` (if selected) **or** creates clean empty preset folders (`21-Slot Pack`, `4-Folder Starter`, or `All-In-One`).
    - Supports storing songs on another drive (`MusicFolder=`) so large packs don't consume C: or OneDrive storage.
