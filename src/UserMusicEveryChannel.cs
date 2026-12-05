@@ -282,25 +282,12 @@ namespace UserMusicEveryChannel
             add("RADIO_21_DLC_XM17", "English", "Party", "09_English_Party");
             add("RADIO_22_DLC_BATTLE_MIX1_RADIO", "English", "Chill", "10_English_Chill");
             add("RADIO_23_DLC_XM19_RADIO", "Russian", "Mix", "11_Russian_Mix");
-
-            string[] podcastStations =
-            {
-                "RADIO_19_USER", "RADIO_01_CLASS_ROCK", "RADIO_02_POP", "RADIO_03_HIPHOP_NEW",
-                "RADIO_04_PUNK", "RADIO_05_TALK_01", "RADIO_11_TALK_02", "RADIO_06_COUNTRY",
-                "RADIO_07_DANCE_01", "RADIO_08_MEXICAN", "RADIO_09_HIPHOP_OLD",
-                "RADIO_27_DLC_PRHEI4", "RADIO_34_DLC_HEI4_KULT", "RADIO_35_DLC_HEI4_MLR",
-                "RADIO_36_AUDIOPLAYER", "RADIO_37_MOTOMAMI"
-            };
-            foreach (string st in podcastStations)
-            {
-                add(st, "English", "Podcast", "12_Podcast");
-            }
+            add("RADIO_19_USER", "English", "Podcast", "12_Podcast");
         }
 
         private void LoadChannelsConfig()
         {
             var loaded = new Dictionary<string, ChannelConfig>(StringComparer.OrdinalIgnoreCase);
-            SeedDefaultChannels(loaded);
 
             string cfgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "scripts", "UserMusicChannels.ini");
             if (File.Exists(cfgPath))
@@ -342,6 +329,10 @@ namespace UserMusicEveryChannel
                 catch
                 {
                 }
+            }
+            else
+            {
+                SeedDefaultChannels(loaded);
             }
 
             lock (_stateLock)
@@ -965,12 +956,16 @@ namespace UserMusicEveryChannel
 
         private List<string> GetPoolForStationLocked(string station)
         {
+            if (_channels.Count == 0)
+            {
+                return _allTracks;
+            }
             ChannelConfig cfg = GetChannelForStation(station);
-            if (cfg != null && cfg.Tracks != null && cfg.Tracks.Count > 0)
+            if (cfg != null && cfg.Tracks != null)
             {
                 return cfg.Tracks;
             }
-            return _allTracks;
+            return new List<string>();
         }
 
         private void SetBannerLocked(string station, DateTime now)
@@ -1220,11 +1215,18 @@ namespace UserMusicEveryChannel
             }
 
             bool capBlocked = false;
+            bool hasMappedPool = false;
             if (!string.IsNullOrEmpty(station))
             {
                 lock (_stateLock)
                 {
                     capBlocked = _cappedStations.Contains(station);
+                    hasMappedPool = GetPoolForStationLocked(station).Count > 0;
+                    if (!hasMappedPool)
+                    {
+                        _bannerLine1 = null;
+                        _bannerLine2 = null;
+                    }
                 }
             }
 
@@ -1232,7 +1234,7 @@ namespace UserMusicEveryChannel
                            !station.Equals("OFF", StringComparison.OrdinalIgnoreCase) &&
                            !station.Equals("RADIO_OFF", StringComparison.OrdinalIgnoreCase);
 
-            bool shouldPlay = inVehicle && !isCutscene && !isPaused && radioOn && !capBlocked;
+            bool shouldPlay = inVehicle && !isCutscene && !isPaused && radioOn && hasMappedPool && !capBlocked;
             bool shouldDuck = shouldPlay && CheckSpeechOrCall(playerPed);
 
             if (shouldDuck)
@@ -1715,6 +1717,11 @@ namespace UserMusicEveryChannel
 
             lock (_stateLock)
             {
+                ChannelConfig cfg = GetChannelForStation(station);
+                bool isPodcast = cfg != null &&
+                    (((cfg.Folder ?? string.Empty).IndexOf("podcast", StringComparison.OrdinalIgnoreCase) >= 0) ||
+                     ((cfg.Line2 ?? string.Empty).IndexOf("podcast", StringComparison.OrdinalIgnoreCase) >= 0));
+
                 List<string> pool = GetPoolForStationLocked(station);
                 chosen = PickEligibleTrackLocked(pool);
 
@@ -1725,8 +1732,7 @@ namespace UserMusicEveryChannel
                     {
                         _cappedStations.Add(station);
                         _isShouldPlay = false;
-                        ChannelConfig ch = GetChannelForStation(station);
-                        string label = ch != null ? (ch.Line1 + " / " + ch.Line2) : station;
+                        string label = cfg != null ? (cfg.Line1 + " / " + cfg.Line2) : station;
                         _pendingSubtitle = "~y~" + label + ": all songs played " + _maxPlaysPerVehicle + "x in this vehicle.";
                     }
                 }
@@ -1754,7 +1760,7 @@ namespace UserMusicEveryChannel
                         _stationHistoryIndex[station] = hist.Count - 1;
                     }
 
-                    fraction = (forceRandomOffset && pool.Count > 0) ? (0.05 + _rng.NextDouble() * 0.70) : 0.0;
+                    fraction = (forceRandomOffset && pool.Count > 0 && !isPodcast) ? (0.05 + _rng.NextDouble() * 0.70) : 0.0;
 
                     double cachedDuration = 0.0;
                     bool hasCachedDuration = _durationCache.TryGetValue(chosen, out cachedDuration);

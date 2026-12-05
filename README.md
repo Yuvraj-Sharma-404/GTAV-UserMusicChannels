@@ -101,7 +101,8 @@ Default clockwise wheel order in [UserMusicChannels.ini](mod/scripts/UserMusicCh
 | **9** | **English** | Party | `09_English_Party` | `25` |
 | **10** | **English** | Chill | `10_English_Chill` | `31` |
 | **11** | **Russian** | Mix | `11_Russian_Mix` | `10` |
-| **12–21** | **English** | Podcast *(slots 12–21 + DLC fallbacks)* | `12_Podcast` | `1` |
+| **12** | **English** | Podcast *(Self Radio slot)* | `12_Podcast` | `1` |
+| **13–21** | *Unmapped* | Reserved for future stations *(stays silent)* | — | — |
 
 > **Don't need 12 folders?** Pick **Starter 4-Folder Preset** ([UserMusicChannels.starter.ini](presets/UserMusicChannels.starter.ini)) or **All-In-One Preset** ([UserMusicChannels.all-in-one.ini](presets/UserMusicChannels.all-in-one.ini)) during `Install.bat`.
 
