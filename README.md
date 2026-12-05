@@ -5,7 +5,8 @@
 **Turn every slot on the GTA V radio wheel into a dedicated custom radio station — without touching game `.rpf` archives.**
 
 [![Edition: GTA V Legacy (Verified)](https://img.shields.io/badge/GTA%20V%20Legacy-Verified-2ea44f?style=for-the-badge)](https://github.com/Yuvraj-Sharma-404/GTAV-UserMusicChannels)
-[![Mode: Offline Story Mode Only](https://img.shields.io/badge/Mode-Offline%20%2F%20Story%20Only-d97706?style=for-the-badge)](#-important-offline-notes)
+[![Mode: Offline Story Mode Only](https://img.shields.io/badge/Mode-Offline%20%2F%20Story%20Only-d97706?style=for-the-badge)](#-what-could-go-wrong--troubleshooting)
+[![Music Pack: 275 Tracks](https://img.shields.io/badge/Curated%20Music%20Pack-275%20Tracks%20(1.35%20GB)-0ea5e9?style=for-the-badge)](https://drive.google.com/file/d/15awgMRaBWsQBch0KkPl2f8DA4C52jf8O/view?usp=drivesdk)
 [![Framework: .NET 4.8 + SHVDN v3.7](https://img.shields.io/badge/.NET%204.8-SHVDN%20v3.7%2B-3b82f6?style=for-the-badge)](#how-it-works)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6?style=for-the-badge)](LICENSE)
 
@@ -64,7 +65,7 @@ flowchart LR
 
 1. Download **`GTAV-UserMusicChannels-Mod.zip`** from the **[Releases](https://github.com/Yuvraj-Sharma-404/GTAV-UserMusicChannels/releases)** page.
    - *(Right-click the downloaded `.zip` → **Properties → check Unblock → OK** before extracting, or let `Install.bat` unblock extracted files automatically.)*
-2. *(Optional)* If you also have **`UserMusicPack.zip`** (`275` pre-trimmed, `-6.00 LUFS` normalized, English-named tracks), place it in the same folder or in `Downloads`.
+2. *(Optional)* Download **[UserMusicPack.zip (Google Drive — 275 Tracks, 1.35 GB)](https://drive.google.com/file/d/15awgMRaBWsQBch0KkPl2f8DA4C52jf8O/view?usp=drivesdk)** (already trimmed, English-named, and loudness-normalized to `-6.00 LUFS`) and save it in the same folder or in `Downloads`.
 3. Close GTA V completely and double-click **`Install.bat`**.
    - Auto-detects `GTA5.exe` / `GTA5_Enhanced.exe` (or prompts with a Windows folder picker).
    - Helps install `ScriptHookV.dll` + `dinput8.dll` and auto-fetches Legacy `ScriptHookVDotNet` from GitHub Releases if missing.
