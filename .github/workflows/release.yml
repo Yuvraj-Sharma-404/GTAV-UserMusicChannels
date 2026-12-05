@@ -1,0 +1,37 @@
+name: Build Release Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch ScriptHookVDotNet3.dll for compilation reference
+        shell: pwsh
+        run: |
+          $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/scripthookvdotnet/scripthookvdotnet/releases" -Headers @{ "User-Agent" = "GTAV-UserMusicChannels-CI" } | Select-Object -First 1
+          $asset = $rel.assets | Where-Object { $_.name -like "*.zip" } | Select-Object -First 1
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "$env:RUNNER_TEMP\shvdn.zip"
+          Expand-Archive -Path "$env:RUNNER_TEMP\shvdn.zip" -DestinationPath "$env:RUNNER_TEMP\shvdn" -Force
+          $dll = Get-ChildItem -Path "$env:RUNNER_TEMP\shvdn" -Filter "ScriptHookVDotNet3.dll" -Recurse | Select-Object -First 1
+          New-Item -ItemType Directory -Path "deps" -Force | Out-Null
+          Copy-Item -Path $dll.FullName -Destination "deps\ScriptHookVDotNet3.dll" -Force
+
+      - name: Compile UserMusicEveryChannel.dll
+        shell: cmd
+        run: call build.bat deps\ScriptHookVDotNet3.dll
+
+      - name: Package Mod Release Zip
+        shell: pwsh
+        run: python tools/package_release.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GTAV-UserMusicChannels-Mod
+          path: dist/GTAV-UserMusicChannels-Mod.zip

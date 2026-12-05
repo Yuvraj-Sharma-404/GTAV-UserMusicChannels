@@ -1,0 +1,23 @@
+# Compiled / local build artifacts (shipped in Releases, optional to track in git)
+*.pdb
+*.log
+*.normtmp.*
+*.trimtmp.*
+__pycache__/
+*.pyc
+
+# Third-party copyrighted / redistributable binaries & music
+dinput8.dll
+ScriptHookV.dll
+ScriptHookVDotNet*.dll
+ScriptHookVDotNet-Loader.asi
+*.mp3
+*.m4a
+*.aac
+*.wma
+*.wav
+*.zip
+User Music/
+User Music Backup/
+normalized_tracks.json
+dist/
